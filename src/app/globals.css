@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-void: #0e0e0e;
+  --color-dim: #1a1a1a;
+  --color-ash: #2a2825;
+  --color-bone: #e8e0d0;
+  --color-gold: #c9a84c;
+  --color-stone: #8a7f72;
+  --color-stone-light: #b8b0a6;
+}
+
+html,
+body {
+  background-color: var(--color-void);
+  color: var(--color-bone);
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Prevent text size adjustment on orientation change */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Prevent pull-to-refresh on mobile */
+  overscroll-behavior: none;
+}
+
+/* Remove tap highlight on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent layout shifts from scrollbar */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Custom scrollbar for continuity screen */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dim);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone-dark, #4a4540);
+  border-radius: 2px;
+}
+
+/* Full-screen tap zone: no text selection, no context menu */
+.tap-zone {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: default;
+}
+
+/* Spectral used for mantra/sacred text */
+.font-spectral {
+  font-family: var(--font-spectral), 'Noto Serif Devanagari', Georgia, serif;
+}
+
+/* Subtle gold rule */
+.sacred-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+  opacity: 0.3;
+}
+
+/* Threshold ring animation */
+@keyframes threshold-countdown {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 283.0; }
+}
+
+/* Dot states */
+.dot-full     { background-color: var(--color-gold); }
+.dot-partial  { background-color: var(--color-gold); opacity: 0.45; }
+.dot-empty    { background-color: var(--color-ash); border: 1px solid var(--color-stone-dark, #4a4540); }
+.dot-future   { background-color: transparent; }
+.dot-pre-vow  { background-color: transparent; }
+.dot-corrected { background-color: var(--color-stone); }
+
+/* Fade animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.animate-fade-in  { animation: fadeIn 0.5s ease-out forwards; }
+.animate-fade-out { animation: fadeOut 0.3s ease-in forwards; }
+
+/* Prevent scroll during practice */
+.no-scroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
